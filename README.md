@@ -121,25 +121,25 @@ Fitur tersebut diklasifikasikan dengan tiga algoritma: **k-NN, SVM, dan Random F
 
 **a. Gelombang suara dan spektrogram per kelas (ESC-10)**
 
-![Gelombang suara dan spektrogram ESC-10](images/1_waveform_spektrogram_esc10.png)
+![Gelombang suara dan spektrogram ESC-10](1_waveform_spektrogram_esc10.png)
 
 Setiap kotak adalah satu rekaman 5 detik: bagian atas adalah gelombang suara (kekerasan suara terhadap waktu), bagian bawah adalah spektrogram (merah = energi kuat, biru = lemah; bawah = nada rendah, atas = nada tinggi). Setiap kelas punya pola khas: *chainsaw* berupa energi padat dengan garis nada mendatar, *clock_tick* berupa garis tegak yang berulang teratur, dan *crackling_fire* berupa lonjakan acak. Potongan A, B, dan C dari rekaman yang sama (misalnya `1-19898-A/B/C`) terlihat mirip, sehingga harus berada di fold yang sama agar tidak terjadi *data leakage*.
 
 **b. Sebaran fitur MFCC dan ZCR per kelas (ESC-50)**
 
-![Distribusi MFCC dan ZCR per kelas ESC-50](images/2_distribusi_mfcc_zcr_esc50.png)
+![Distribusi MFCC dan ZCR per kelas ESC-50](2_distribusi_mfcc_zcr_esc50.png)
 
 Boxplot menunjukkan sebaran 13 koefisien MFCC (kiri) dan ZCR (kanan) dari semua rekaman dalam satu kelas. Perbedaan paling jelas terlihat pada MFCC_0 sampai MFCC_3. Contohnya, *airplane* dan *church_bells* memiliki MFCC_1 sangat tinggi dan ZCR rendah (suara dengung bernada stabil), sedangkan *brushing_teeth* dan *chirping_birds* memiliki ZCR lebih tinggi (suara berdesis atau bernada tinggi). Kelas yang bentuk boxplot-nya mirip cenderung sulit dibedakan oleh model.
 
 **c. Tabel fitur per rekaman**
 
-![Tabel fitur clip_features](images/3_tabel_fitur_clip.png)
+![Tabel fitur clip_features](3_tabel_fitur_clip.png)
 
 Setiap rekaman 5 detik diringkas menjadi satu baris berisi 26 angka fitur (rata-rata dan standar deviasi dari 13 koefisien MFCC, serta rata-rata dan standar deviasi ZCR), ditambah label kelas. Untuk ESC-10, tabel ini berukuran 400 baris × 31 kolom. Tabel inilah yang menjadi input bagi algoritma k-NN, SVM, dan Random Forest seperti pada paper.
 
 **d. Visualisasi PCA (ESC-10)**
 
-![PCA fitur ESC-10](images/4_pca_esc10.png)
+![PCA fitur ESC-10](4_pca_esc10.png)
 
 PCA meringkas 26 fitur menjadi 2 komponen agar dapat digambar, dan kedua komponen ini mewakili **68,4%** variasi data. Beberapa kelas membentuk kelompok yang cukup jelas, misalnya *Sneeze* dan *Crowing rooster* di kiri, serta *Helicopter* dan *Rain* di kanan. Namun banyak kelas yang bercampur, terutama *Crying baby*, *Barking dog*, dan *Ticking clock* di bagian tengah. Hal ini menjelaskan mengapa metode klasik pada paper hanya mencapai akurasi sekitar 44%: dengan fitur sederhana, banyak jenis suara yang masih tumpang tindih.
 
